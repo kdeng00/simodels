@@ -1,6 +1,6 @@
 [package]
 name = "simodels"
-version = "0.11.20"
+version = "0.11.21"
 edition = "2024"
 rust-version = "1.95"
 description = "Models used for the soaricarus project"
@@ -12,12 +12,12 @@ serde_json = { version = "1.0.154" }
 rand = { version = "0.10.4" }
 time = { version = "0.3.55", features = ["formatting", "macros", "parsing", "serde"] }
 uuid = { version = "1.29.3", features = ["v4", "serde"] }
-josekit = { version = "0.10.3" }
+josekit = { version = "0.10.4" }
 utoipa = { version = "6.0.0", features = ["uuid", "time"] }
 
 [features]
 default = ["full"]
-full = ["access_level", "album", "constants", "coverart", "ledger", "login_result", "song", "token", "types", "user", "util"]
+full = ["access_level", "album", "constants", "coverart", "ledger", "login_result", "playback_queue", "song", "token", "types", "user", "util"]
 auth = ["constants", "login_result", "register_result", "token", "user"]
 access_level = ["constants"]
 album = []
@@ -25,6 +25,7 @@ constants = []
 coverart = ["constants", "types"]
 ledger = ["constants", "song", "types", "user"]
 login_result = ["constants", "token", "user"]
+playback_queue = []
 register_result = []
 song = ["constants", "types"]
 token = []
