@@ -2,7 +2,6 @@ use std::io::Write;
 
 use crate::util::generation;
 
-
 #[derive(Clone, Debug, Default, serde::Deserialize, serde::Serialize, utoipa::ToSchema)]
 pub struct CoverArt {
     pub id: uuid::Uuid,

@@ -8,7 +8,6 @@ use crate::types;
 use crate::util;
 use util::generation;
 
-
 #[derive(Clone, Debug, Default, Deserialize, Serialize, utoipa::ToSchema)]
 pub struct Song {
     #[serde(skip_serializing_if = "init::is_uuid_nil")]

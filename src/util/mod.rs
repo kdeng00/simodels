@@ -18,7 +18,6 @@ pub fn concatenate_path(
     }
 }
 
-
 pub mod generation {
     pub use rand::RngExt;
 
