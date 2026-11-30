@@ -1,14 +1,13 @@
 use std::io::Write;
 
-use rand::RngExt;
 use serde::{Deserialize, Serialize};
 
 use crate::constants;
 use crate::init;
 use crate::types;
+use crate::util;
+use util::generation;
 
-/// Length of characters of a filename to be generated
-const FILENAME_LENGTH: i32 = 16;
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, utoipa::ToSchema)]
 pub struct Song {
@@ -145,20 +144,8 @@ pub fn generate_filename(typ: types::MusicType, randomize: bool) -> Result<Strin
     };
 
     let filename: String = if randomize {
-        let mut filename: String = String::from("track-");
-        let some_chars: String = String::from("abcdefghij0123456789");
-        let some_chars_length = some_chars.len();
-        let mut rng = rand::rng();
-
-        for _ in 0..FILENAME_LENGTH {
-            let index = rng.random_range(0..=some_chars_length);
-            let rando_char = some_chars.chars().nth(index);
-
-            if let Some(c) = rando_char {
-                filename.push(c);
-            }
-        }
-        format!("{filename}{file_extension}")
+        generation::generate_filename("track-", &file_extension)
+        // format!("{filename}{file_extension}")
     } else {
         format!("track-output{file_extension}")
     };
@@ -218,3 +205,5 @@ pub mod io {
         }
     }
 }
+
+// TODO: Add tests

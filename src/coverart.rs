@@ -1,8 +1,7 @@
 use std::io::Write;
 
-use rand::RngExt;
+use crate::util::generation;
 
-const FILENAME_LENGTH: i32 = 16;
 
 #[derive(Clone, Debug, Default, serde::Deserialize, serde::Serialize, utoipa::ToSchema)]
 pub struct CoverArt {
@@ -107,20 +106,9 @@ pub fn generate_filename(
     };
 
     let filename: String = if randomize {
-        let mut filename: String = String::from("coverart-");
-        let some_chars: String = String::from("abcdefghij0123456789");
-        let some_chars_length = some_chars.len();
-        let mut rng = rand::rng();
-
-        for _ in 0..FILENAME_LENGTH {
-            let index = rng.random_range(0..=some_chars_length);
-            let rando_char = some_chars.chars().nth(index);
-
-            if let Some(c) = rando_char {
-                filename.push(c);
-            }
-        }
-        format!("{filename}{file_extension}")
+        // let mut filename: String = String::from("coverart-");
+        generation::generate_filename("coverart-", &file_extension)
+        // format!("{filename}{file_extension}")
     } else {
         format!("coverart-output{file_extension}")
     };
