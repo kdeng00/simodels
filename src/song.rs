@@ -6,6 +6,7 @@ use crate::constants;
 use crate::init;
 use crate::types;
 use crate::util;
+use constants::file_extensions;
 use util::generation;
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, utoipa::ToSchema)]
@@ -128,23 +129,22 @@ impl Song {
 pub fn generate_filename(typ: types::MusicType, randomize: bool) -> Result<String, std::io::Error> {
     let file_extension = match typ {
         types::MusicType::DefaultMusicExtension => {
-            String::from(constants::file_extensions::audio::DEFAULTMUSICEXTENSION)
+            String::from(file_extensions::audio::DEFAULTMUSICEXTENSION)
         }
         types::MusicType::WavExtension => {
-            String::from(constants::file_extensions::audio::WAVEXTENSION)
+            String::from(file_extensions::audio::WAVEXTENSION)
         }
         types::MusicType::FlacExtension => {
-            String::from(constants::file_extensions::audio::FLACEXTENSION)
+            String::from(file_extensions::audio::FLACEXTENSION)
         }
         types::MusicType::MPThreeExtension => {
-            String::from(constants::file_extensions::audio::MPTHREEEXTENSION)
+            String::from(file_extensions::audio::MPTHREEEXTENSION)
         }
         types::MusicType::None => return Err(std::io::Error::other("Unsupported MusicTypes")),
     };
 
     let filename: String = if randomize {
         generation::generate_filename("track-", &file_extension)
-        // format!("{filename}{file_extension}")
     } else {
         format!("track-output{file_extension}")
     };
@@ -204,5 +204,3 @@ pub mod io {
         }
     }
 }
-
-// TODO: Add tests

@@ -1,5 +1,7 @@
 use std::io::Write;
 
+use crate::constants::file_extensions;
+use crate::types;
 use crate::util::generation;
 
 #[derive(Clone, Debug, Default, serde::Deserialize, serde::Serialize, utoipa::ToSchema)]
@@ -86,28 +88,26 @@ impl CoverArt {
 
 /// Generates filename for a CoverArt
 pub fn generate_filename(
-    typ: crate::types::CoverArtType,
+    typ: types::CoverArtType,
     randomize: bool,
 ) -> Result<String, std::io::Error> {
     let file_extension = match typ {
-        crate::types::CoverArtType::PngExtension => {
-            String::from(crate::constants::file_extensions::image::PNGEXTENSION)
+        types::CoverArtType::PngExtension => {
+            String::from(file_extensions::image::PNGEXTENSION)
         }
-        crate::types::CoverArtType::JpegExtension => {
-            String::from(crate::constants::file_extensions::image::JPEGEXTENSION)
+        types::CoverArtType::JpegExtension => {
+            String::from(file_extensions::image::JPEGEXTENSION)
         }
-        crate::types::CoverArtType::JpgExtension => {
-            String::from(crate::constants::file_extensions::image::JPGEXTENSION)
+        types::CoverArtType::JpgExtension => {
+            String::from(file_extensions::image::JPGEXTENSION)
         }
-        crate::types::CoverArtType::None => {
+        types::CoverArtType::None => {
             return Err(std::io::Error::other("Unsupported CoverArtTypes"));
         }
     };
 
     let filename: String = if randomize {
-        // let mut filename: String = String::from("coverart-");
         generation::generate_filename("coverart-", &file_extension)
-        // format!("{filename}{file_extension}")
     } else {
         format!("coverart-output{file_extension}")
     };
