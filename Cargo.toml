@@ -1,6 +1,6 @@
 [package]
 name = "simodels"
-version = "0.11.21"
+version = "0.11.22"
 edition = "2024"
 rust-version = "1.95"
 description = "Models used for the soaricarus project"
@@ -12,7 +12,7 @@ serde_json = { version = "1.0.154" }
 rand = { version = "0.10.4" }
 time = { version = "0.3.55", features = ["formatting", "macros", "parsing", "serde"] }
 uuid = { version = "1.29.3", features = ["v4", "serde"] }
-josekit = { version = "0.10.4" }
+josekit = { version = "0.11.1" }
 utoipa = { version = "6.0.0", features = ["uuid", "time"] }
 
 [features]

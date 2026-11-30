@@ -1,8 +1,8 @@
 use std::io::Write;
 
-use rand::RngExt;
-
-const FILENAME_LENGTH: i32 = 16;
+use crate::constants::file_extensions;
+use crate::types;
+use crate::util::generation;
 
 #[derive(Clone, Debug, Default, serde::Deserialize, serde::Serialize, utoipa::ToSchema)]
 pub struct CoverArt {
@@ -88,39 +88,20 @@ impl CoverArt {
 
 /// Generates filename for a CoverArt
 pub fn generate_filename(
-    typ: crate::types::CoverArtType,
+    typ: types::CoverArtType,
     randomize: bool,
 ) -> Result<String, std::io::Error> {
     let file_extension = match typ {
-        crate::types::CoverArtType::PngExtension => {
-            String::from(crate::constants::file_extensions::image::PNGEXTENSION)
-        }
-        crate::types::CoverArtType::JpegExtension => {
-            String::from(crate::constants::file_extensions::image::JPEGEXTENSION)
-        }
-        crate::types::CoverArtType::JpgExtension => {
-            String::from(crate::constants::file_extensions::image::JPGEXTENSION)
-        }
-        crate::types::CoverArtType::None => {
+        types::CoverArtType::PngExtension => String::from(file_extensions::image::PNGEXTENSION),
+        types::CoverArtType::JpegExtension => String::from(file_extensions::image::JPEGEXTENSION),
+        types::CoverArtType::JpgExtension => String::from(file_extensions::image::JPGEXTENSION),
+        types::CoverArtType::None => {
             return Err(std::io::Error::other("Unsupported CoverArtTypes"));
         }
     };
 
     let filename: String = if randomize {
-        let mut filename: String = String::from("coverart-");
-        let some_chars: String = String::from("abcdefghij0123456789");
-        let some_chars_length = some_chars.len();
-        let mut rng = rand::rng();
-
-        for _ in 0..FILENAME_LENGTH {
-            let index = rng.random_range(0..=some_chars_length);
-            let rando_char = some_chars.chars().nth(index);
-
-            if let Some(c) = rando_char {
-                filename.push(c);
-            }
-        }
-        format!("{filename}{file_extension}")
+        generation::generate_filename("coverart-", &file_extension)
     } else {
         format!("coverart-output{file_extension}")
     };
@@ -140,6 +121,36 @@ pub mod io {
                 match file.read_to_end(&mut buffer) {
                     Ok(_) => Ok(buffer),
                     Err(err) => Err(err),
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Copies a coverart using the source coverart's data
+    pub fn copy_coverart(
+        coverart_source: &super::CoverArt,
+        coverart_target: &mut super::CoverArt,
+    ) -> Result<(), std::io::Error> {
+        match coverart_target.get_path() {
+            Ok(coverartpath) => {
+                let p = std::path::Path::new(&coverartpath);
+                if p.exists() {
+                    Err(std::io::Error::other(
+                        "Cannot copy coverart over to one that already exists",
+                    ))
+                } else {
+                    if coverart_target.data.is_empty() {
+                        coverart_target.data = coverart_source.data.clone();
+                    } else {
+                        coverart_target.data.clear();
+                        coverart_target.data = coverart_source.data.clone();
+                    }
+
+                    match coverart_target.save_to_filesystem() {
+                        Ok(_) => Ok(()),
+                        Err(err) => Err(err),
+                    }
                 }
             }
             Err(err) => Err(err),

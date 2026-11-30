@@ -1,14 +1,13 @@
 use std::io::Write;
 
-use rand::RngExt;
 use serde::{Deserialize, Serialize};
 
 use crate::constants;
 use crate::init;
 use crate::types;
-
-/// Length of characters of a filename to be generated
-const FILENAME_LENGTH: i32 = 16;
+use crate::util;
+use constants::file_extensions;
+use util::generation;
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, utoipa::ToSchema)]
 pub struct Song {
@@ -130,35 +129,18 @@ impl Song {
 pub fn generate_filename(typ: types::MusicType, randomize: bool) -> Result<String, std::io::Error> {
     let file_extension = match typ {
         types::MusicType::DefaultMusicExtension => {
-            String::from(constants::file_extensions::audio::DEFAULTMUSICEXTENSION)
+            String::from(file_extensions::audio::DEFAULTMUSICEXTENSION)
         }
-        types::MusicType::WavExtension => {
-            String::from(constants::file_extensions::audio::WAVEXTENSION)
-        }
-        types::MusicType::FlacExtension => {
-            String::from(constants::file_extensions::audio::FLACEXTENSION)
-        }
+        types::MusicType::WavExtension => String::from(file_extensions::audio::WAVEXTENSION),
+        types::MusicType::FlacExtension => String::from(file_extensions::audio::FLACEXTENSION),
         types::MusicType::MPThreeExtension => {
-            String::from(constants::file_extensions::audio::MPTHREEEXTENSION)
+            String::from(file_extensions::audio::MPTHREEEXTENSION)
         }
         types::MusicType::None => return Err(std::io::Error::other("Unsupported MusicTypes")),
     };
 
     let filename: String = if randomize {
-        let mut filename: String = String::from("track-");
-        let some_chars: String = String::from("abcdefghij0123456789");
-        let some_chars_length = some_chars.len();
-        let mut rng = rand::rng();
-
-        for _ in 0..FILENAME_LENGTH {
-            let index = rng.random_range(0..=some_chars_length);
-            let rando_char = some_chars.chars().nth(index);
-
-            if let Some(c) = rando_char {
-                filename.push(c);
-            }
-        }
-        format!("{filename}{file_extension}")
+        generation::generate_filename("track-", &file_extension)
     } else {
         format!("track-output{file_extension}")
     };
