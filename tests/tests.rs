@@ -29,6 +29,50 @@ mod utils {
 }
 
 #[cfg(test)]
+mod coverart_tests {
+    use tempfile::tempdir;
+
+    use super::utils;
+    use simodels::coverart;
+    use simodels::types;
+
+    #[test]
+    fn test_coverart_generate_filename() {
+        let mut coverart = coverart::CoverArt::default();
+        coverart.directory = utils::get_tests_directory();
+        coverart.filename = "Sample Tracks 3 - Other one.png".to_string();
+
+        let mut coverart_cpy = coverart.clone();
+        let temp_dir = tempdir().expect("Failed to create temp dir");
+        coverart_cpy.directory = match temp_dir.path().to_str() {
+            Some(s) => String::from(s),
+            None => String::new(),
+        };
+
+        assert_eq!(coverart.directory.is_empty(), false);
+        match coverart::generate_filename(types::CoverArtType::PngExtension, true) {
+            Ok(filename) => {
+                coverart_cpy.filename = filename;
+            }
+            Err(err) => {
+                assert!(false, "Error generatig filename: {err:?}");
+            }
+        };
+        println!("Directory: {:?}", coverart_cpy.directory);
+        println!("File to be created: {:?}", coverart_cpy.filename);
+
+        match coverart::io::copy_coverart(&coverart, &mut coverart_cpy) {
+            Ok(_) => {
+                println!("coverart copied");
+            }
+            Err(err) => {
+                assert!(false, "Error copying coverart: Error: {err:?}")
+            }
+        }
+    }
+}
+
+#[cfg(test)]
 mod song_tests {
     use tempfile::tempdir;
 

@@ -131,12 +131,8 @@ pub fn generate_filename(typ: types::MusicType, randomize: bool) -> Result<Strin
         types::MusicType::DefaultMusicExtension => {
             String::from(file_extensions::audio::DEFAULTMUSICEXTENSION)
         }
-        types::MusicType::WavExtension => {
-            String::from(file_extensions::audio::WAVEXTENSION)
-        }
-        types::MusicType::FlacExtension => {
-            String::from(file_extensions::audio::FLACEXTENSION)
-        }
+        types::MusicType::WavExtension => String::from(file_extensions::audio::WAVEXTENSION),
+        types::MusicType::FlacExtension => String::from(file_extensions::audio::FLACEXTENSION),
         types::MusicType::MPThreeExtension => {
             String::from(file_extensions::audio::MPTHREEEXTENSION)
         }

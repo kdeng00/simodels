@@ -92,15 +92,9 @@ pub fn generate_filename(
     randomize: bool,
 ) -> Result<String, std::io::Error> {
     let file_extension = match typ {
-        types::CoverArtType::PngExtension => {
-            String::from(file_extensions::image::PNGEXTENSION)
-        }
-        types::CoverArtType::JpegExtension => {
-            String::from(file_extensions::image::JPEGEXTENSION)
-        }
-        types::CoverArtType::JpgExtension => {
-            String::from(file_extensions::image::JPGEXTENSION)
-        }
+        types::CoverArtType::PngExtension => String::from(file_extensions::image::PNGEXTENSION),
+        types::CoverArtType::JpegExtension => String::from(file_extensions::image::JPEGEXTENSION),
+        types::CoverArtType::JpgExtension => String::from(file_extensions::image::JPGEXTENSION),
         types::CoverArtType::None => {
             return Err(std::io::Error::other("Unsupported CoverArtTypes"));
         }
@@ -127,6 +121,36 @@ pub mod io {
                 match file.read_to_end(&mut buffer) {
                     Ok(_) => Ok(buffer),
                     Err(err) => Err(err),
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Copies a coverart using the source coverart's data
+    pub fn copy_coverart(
+        coverart_source: &super::CoverArt,
+        coverart_target: &mut super::CoverArt,
+    ) -> Result<(), std::io::Error> {
+        match coverart_target.get_path() {
+            Ok(coverartpath) => {
+                let p = std::path::Path::new(&coverartpath);
+                if p.exists() {
+                    Err(std::io::Error::other(
+                        "Cannot copy coverart over to one that already exists",
+                    ))
+                } else {
+                    if coverart_target.data.is_empty() {
+                        coverart_target.data = coverart_source.data.clone();
+                    } else {
+                        coverart_target.data.clear();
+                        coverart_target.data = coverart_source.data.clone();
+                    }
+
+                    match coverart_target.save_to_filesystem() {
+                        Ok(_) => Ok(()),
+                        Err(err) => Err(err),
+                    }
                 }
             }
             Err(err) => Err(err),
