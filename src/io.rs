@@ -36,7 +36,10 @@ pub mod media {
     use std::io::Write;
 
     pub trait MetadataJson {
-        fn to_metadata_json(&self, pretty: bool) -> Result<String, serde_json::Error> where Self: Serialize {
+        fn to_metadata_json(&self, pretty: bool) -> Result<String, serde_json::Error>
+        where
+            Self: Serialize,
+        {
             if pretty {
                 serde_json::to_string_pretty(self)
             } else {
@@ -46,27 +49,31 @@ pub mod media {
     }
 
     pub trait MediaFile {
-    fn concatenate_path(&self, directory: &str, filename: &str) -> Result<String, std::io::Error> {
-        let last_index = directory.len() - 1;
+        fn concatenate_path(
+            &self,
+            directory: &str,
+            filename: &str,
+        ) -> Result<String, std::io::Error> {
+            let last_index = directory.len() - 1;
 
-        match crate::util::concatenate_path(directory, filename, last_index) {
-            Ok(path) => Ok(path),
-            Err(err) => Err(err),
+            match crate::util::concatenate_path(directory, filename, last_index) {
+                Ok(path) => Ok(path),
+                Err(err) => Err(err),
+            }
         }
-    }
 
         fn remove_from_fs(&self, path: &str) -> Result<(), std::io::Error> {
-                let p = std::path::Path::new(path);
-                if p.exists() {
-                    match std::fs::remove_file(p) {
-                        Ok(_) => Ok(()),
-                        Err(err) => Err(err),
-                    }
-                } else {
-                    Err(std::io::Error::other(
-                        "Cannot delete file that does not exist",
-                    ))
+            let p = std::path::Path::new(path);
+            if p.exists() {
+                match std::fs::remove_file(p) {
+                    Ok(_) => Ok(()),
+                    Err(err) => Err(err),
                 }
+            } else {
+                Err(std::io::Error::other(
+                    "Cannot delete file that does not exist",
+                ))
+            }
         }
 
         fn save_to_fs(&self, path: &str, data: &[u8]) -> Result<(), std::io::Error> {

@@ -2,9 +2,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::constants;
 use crate::init;
+use crate::io::media::{MediaFile, MetadataJson};
 use crate::types;
 use crate::util;
-use crate::io::media::{MediaFile, MetadataJson};
 use constants::file_extensions;
 use util::generation;
 
@@ -48,19 +48,10 @@ pub struct Song {
     #[serde(skip)]
     pub directory: String,
     pub file_key: String,
-    // TODO: Think about what to do with this
-    // #[serde(skip)]
-    // pub album_id: i32,
-    // #[serde(skip)]
-    // pub artist_id: i32,
-    // #[serde(skip)]
-    // pub genre_id: i32,
-    // #[serde(skip)]
-    // pub coverart_id: i32,
 }
 
-impl MediaFile for Song { }
-impl MetadataJson for Song { }
+impl MediaFile for Song {}
+impl MetadataJson for Song {}
 
 impl Song {
     /// Gets the path of a Song

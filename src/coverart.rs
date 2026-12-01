@@ -3,7 +3,6 @@ use crate::io::media::MediaFile;
 use crate::types;
 use crate::util::generation;
 
-
 #[derive(Clone, Debug, Default, serde::Deserialize, serde::Serialize, utoipa::ToSchema)]
 pub struct CoverArt {
     pub id: uuid::Uuid,
@@ -29,14 +28,13 @@ pub mod init {
     }
 }
 
-impl crate::io::media::MediaFile for CoverArt { }
+impl crate::io::media::MediaFile for CoverArt {}
 
 impl CoverArt {
     /// Saves the coverart to the filesystem
     pub fn save_to_filesystem(&self) -> Result<(), std::io::Error> {
         match self.get_path() {
-            Ok(path) => self.save_to_fs(&path, &self.data)
-            ,
+            Ok(path) => self.save_to_fs(&path, &self.data),
             Err(err) => Err(err),
         }
     }
@@ -44,9 +42,7 @@ impl CoverArt {
     /// Removes the coverart from the filesystem
     pub fn remove_from_filesystem(&self) -> Result<(), std::io::Error> {
         match self.get_path() {
-            Ok(path) => {
-                self.remove_from_fs(&path)
-            }
+            Ok(path) => self.remove_from_fs(&path),
             Err(err) => Err(err),
         }
     }
