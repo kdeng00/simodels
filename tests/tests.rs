@@ -1,6 +1,5 @@
 mod utils {
     use std::fs;
-    use std::io::Read;
     use std::path::Path;
 
     pub fn get_tests_directory() -> String {
@@ -17,14 +16,7 @@ mod utils {
     }
 
     pub fn extract_data_from_file(filepath: &String) -> Result<Vec<u8>, std::io::Error> {
-        match std::fs::File::open(filepath) {
-            Ok(mut file) => {
-                let mut buffer: Vec<u8> = Vec::new();
-                let _ = file.read_to_end(&mut buffer);
-                Ok(buffer)
-            }
-            Err(err) => Err(err),
-        }
+        simodels::io::get_data_from_file(filepath)
     }
 }
 

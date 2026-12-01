@@ -21,7 +21,8 @@ pub fn to_data(file: &File) -> Result<Vec<u8>, std::io::Error> {
     }
 }
 
-fn get_data_from_file(path: &str) -> Result<Vec<u8>, std::io::Error> {
+/// Gets a collection of u8 from a path
+pub fn get_data_from_file(path: &str) -> Result<Vec<u8>, std::io::Error> {
     let mut data: Vec<u8> = Vec::new();
     let mut file = std::fs::File::open(path)?;
     match file.read_to_end(&mut data) {
