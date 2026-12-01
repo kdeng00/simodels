@@ -1,9 +1,8 @@
-use std::io::Write;
-
 use serde::{Deserialize, Serialize};
 
 use crate::constants;
 use crate::init;
+use crate::io::media::{MediaFile, MetadataJson};
 use crate::types;
 use crate::util;
 use constants::file_extensions;
@@ -49,26 +48,12 @@ pub struct Song {
     #[serde(skip)]
     pub directory: String,
     pub file_key: String,
-    // TODO: Think about what to do with this
-    // #[serde(skip)]
-    // pub album_id: i32,
-    // #[serde(skip)]
-    // pub artist_id: i32,
-    // #[serde(skip)]
-    // pub genre_id: i32,
-    // #[serde(skip)]
-    // pub coverart_id: i32,
 }
 
-impl Song {
-    pub fn to_metadata_json(&self, pretty: bool) -> Result<String, serde_json::Error> {
-        if pretty {
-            serde_json::to_string_pretty(&self)
-        } else {
-            serde_json::to_string(&self)
-        }
-    }
+impl MediaFile for Song {}
+impl MetadataJson for Song {}
 
+impl Song {
     /// Gets the path of a Song
     pub fn song_path(&self) -> Result<String, std::io::Error> {
         if self.directory.is_empty() {
@@ -81,25 +66,13 @@ impl Song {
             ));
         }
 
-        let directory = &self.directory;
-        let last_index = directory.len() - 1;
-
-        match crate::util::concatenate_path(directory, &self.filename, last_index) {
-            Ok(path) => Ok(path),
-            Err(err) => Err(err),
-        }
+        self.concatenate_path(&self.directory, &self.filename)
     }
 
     /// Saves the song to the filesystem using the song's data
     pub fn save_to_filesystem(&self) -> Result<(), std::io::Error> {
         match self.song_path() {
-            Ok(song_path) => match std::fs::File::create(&song_path) {
-                Ok(mut file) => match file.write_all(&self.data) {
-                    Ok(_res) => Ok(()),
-                    Err(err) => Err(err),
-                },
-                Err(err) => Err(err),
-            },
+            Ok(song_path) => self.save_to_fs(&song_path, &self.data),
             Err(err) => Err(err),
         }
     }
@@ -107,19 +80,7 @@ impl Song {
     /// Removes the song from the filesystem
     pub fn remove_from_filesystem(&self) -> Result<(), std::io::Error> {
         match self.song_path() {
-            Ok(song_path) => {
-                let p = std::path::Path::new(&song_path);
-                if p.exists() {
-                    match std::fs::remove_file(p) {
-                        Ok(_) => Ok(()),
-                        Err(err) => Err(err),
-                    }
-                } else {
-                    Err(std::io::Error::other(
-                        "Cannot delete file that does not exist",
-                    ))
-                }
-            }
+            Ok(song_path) => self.remove_from_fs(&song_path),
             Err(err) => Err(err),
         }
     }
