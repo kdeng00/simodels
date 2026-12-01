@@ -32,8 +32,8 @@ pub fn get_data_from_file(path: &str) -> Result<Vec<u8>, std::io::Error> {
 }
 
 pub mod media {
-    use serde::Serialize;
     use std::io::Write;
+    use serde::Serialize;
 
     pub trait MetadataJson {
         fn to_metadata_json(&self, pretty: bool) -> Result<String, serde_json::Error>
@@ -78,7 +78,7 @@ pub mod media {
 
         fn save_to_fs(&self, path: &str, data: &[u8]) -> Result<(), std::io::Error> {
             match std::fs::File::create(path) {
-                Ok(mut file) => match file.write_all(&data) {
+                Ok(mut file) => match file.write_all(data) {
                     Ok(_) => Ok(()),
                     Err(err) => Err(err),
                 },
