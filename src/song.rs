@@ -6,6 +6,7 @@ use crate::constants;
 use crate::init;
 use crate::types;
 use crate::util;
+use crate::io::media::{MediaFile, MetadataJson};
 use constants::file_extensions;
 use util::generation;
 
@@ -60,15 +61,10 @@ pub struct Song {
     // pub coverart_id: i32,
 }
 
-impl Song {
-    pub fn to_metadata_json(&self, pretty: bool) -> Result<String, serde_json::Error> {
-        if pretty {
-            serde_json::to_string_pretty(&self)
-        } else {
-            serde_json::to_string(&self)
-        }
-    }
+impl MediaFile for Song { }
+impl MetadataJson for Song { }
 
+impl Song {
     /// Gets the path of a Song
     pub fn song_path(&self) -> Result<String, std::io::Error> {
         if self.directory.is_empty() {
