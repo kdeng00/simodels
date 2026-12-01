@@ -33,6 +33,7 @@ pub fn get_data_from_file(path: &str) -> Result<Vec<u8>, std::io::Error> {
 
 pub mod media {
     use std::io::Write;
+
     use serde::Serialize;
 
     pub trait MetadataJson {
