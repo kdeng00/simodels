@@ -1,6 +1,5 @@
 mod utils {
     use std::fs;
-    use std::io::Read;
     use std::path::Path;
 
     pub fn get_tests_directory() -> String {
@@ -17,14 +16,7 @@ mod utils {
     }
 
     pub fn extract_data_from_file(filepath: &String) -> Result<Vec<u8>, std::io::Error> {
-        match std::fs::File::open(filepath) {
-            Ok(mut file) => {
-                let mut buffer: Vec<u8> = Vec::new();
-                let _ = file.read_to_end(&mut buffer);
-                Ok(buffer)
-            }
-            Err(err) => Err(err),
-        }
+        simodels::io::get_data_from_file(filepath)
     }
 }
 
@@ -77,6 +69,7 @@ mod song_tests {
     use tempfile::tempdir;
 
     use crate::utils;
+    use simodels::io;
     use simodels::song;
     use simodels::types;
 
@@ -105,7 +98,7 @@ mod song_tests {
                 Ok(buffer) => {
                     assert_eq!(buffer.is_empty(), false);
 
-                    match song::io::to_data(&song) {
+                    match io::to_data(&io::File::Song(song)) {
                         Ok(song_data) => {
                             println!("Both files match");
                             assert_eq!(buffer, song_data);
