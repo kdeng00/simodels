@@ -1,5 +1,3 @@
-use std::io::Write;
-
 use serde::{Deserialize, Serialize};
 
 use crate::constants;
@@ -77,25 +75,13 @@ impl Song {
             ));
         }
 
-        let directory = &self.directory;
-        let last_index = directory.len() - 1;
-
-        match crate::util::concatenate_path(directory, &self.filename, last_index) {
-            Ok(path) => Ok(path),
-            Err(err) => Err(err),
-        }
+        self.concatenate_path(&self.directory, &self.filename)
     }
 
     /// Saves the song to the filesystem using the song's data
     pub fn save_to_filesystem(&self) -> Result<(), std::io::Error> {
         match self.song_path() {
-            Ok(song_path) => match std::fs::File::create(&song_path) {
-                Ok(mut file) => match file.write_all(&self.data) {
-                    Ok(_res) => Ok(()),
-                    Err(err) => Err(err),
-                },
-                Err(err) => Err(err),
-            },
+            Ok(song_path) => self.save_to_fs(&song_path, &self.data),
             Err(err) => Err(err),
         }
     }
@@ -103,19 +89,7 @@ impl Song {
     /// Removes the song from the filesystem
     pub fn remove_from_filesystem(&self) -> Result<(), std::io::Error> {
         match self.song_path() {
-            Ok(song_path) => {
-                let p = std::path::Path::new(&song_path);
-                if p.exists() {
-                    match std::fs::remove_file(p) {
-                        Ok(_) => Ok(()),
-                        Err(err) => Err(err),
-                    }
-                } else {
-                    Err(std::io::Error::other(
-                        "Cannot delete file that does not exist",
-                    ))
-                }
-            }
+            Ok(song_path) => self.remove_from_fs(&song_path),
             Err(err) => Err(err),
         }
     }
