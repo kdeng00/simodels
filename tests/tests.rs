@@ -77,6 +77,7 @@ mod song_tests {
     use tempfile::tempdir;
 
     use crate::utils;
+    use simodels::io;
     use simodels::song;
     use simodels::types;
 
@@ -105,7 +106,7 @@ mod song_tests {
                 Ok(buffer) => {
                     assert_eq!(buffer.is_empty(), false);
 
-                    match song::io::to_data(&song) {
+                    match io::to_data(&io::File::Song(song)) {
                         Ok(song_data) => {
                             println!("Both files match");
                             assert_eq!(buffer, song_data);
