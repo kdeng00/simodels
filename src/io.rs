@@ -7,6 +7,7 @@ pub enum File {
     CoverArt(coverart::CoverArt),
 }
 
+
 /// Gets the raw data of a File (coverart or song)
 pub fn to_data(file: &File) -> Result<Vec<u8>, std::io::Error> {
     match file {

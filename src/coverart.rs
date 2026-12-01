@@ -110,23 +110,6 @@ pub fn generate_filename(
 }
 
 pub mod io {
-    use std::io::Read;
-
-    /// Gets the raw data of the cover art
-    pub fn to_data(coverart: &super::CoverArt) -> Result<Vec<u8>, std::io::Error> {
-        match coverart.get_path() {
-            Ok(path) => {
-                let mut file = std::fs::File::open(path)?;
-                let mut buffer = Vec::new();
-                match file.read_to_end(&mut buffer) {
-                    Ok(_) => Ok(buffer),
-                    Err(err) => Err(err),
-                }
-            }
-            Err(err) => Err(err),
-        }
-    }
-
     /// Copies a coverart using the source coverart's data
     pub fn copy_coverart(
         coverart_source: &super::CoverArt,
