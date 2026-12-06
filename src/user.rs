@@ -59,15 +59,15 @@ impl Default for User {
     }
 }
 
-impl MetadataJson for User { }
+impl MetadataJson for User {}
 
 pub mod salt {
     use std::default::Default;
 
     use serde::{Deserialize, Serialize};
 
-    use super::init;
     use super::MetadataJson;
+    use super::init;
 
     #[derive(Clone, Debug, Default, Deserialize, Serialize)]
     pub struct Salt {
@@ -77,5 +77,5 @@ pub mod salt {
         pub salt: String,
     }
 
-    impl MetadataJson for Salt { }
+    impl MetadataJson for Salt {}
 }

@@ -14,7 +14,7 @@ pub struct LoginResult {
     pub expiration: i64,
 }
 
-impl MetadataJson for LoginResult { }
+impl MetadataJson for LoginResult {}
 
 impl LoginResult {
     pub fn token_expired(&self) -> bool {

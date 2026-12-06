@@ -39,4 +39,4 @@ pub fn private_level() -> AccessLevel {
     }
 }
 
-impl io::media::MetadataJson for AccessLevel { }
+impl io::media::MetadataJson for AccessLevel {}

@@ -57,7 +57,7 @@ impl AccessToken {
     }
 }
 
-impl MetadataJson for Token { }
+impl MetadataJson for Token {}
 
 impl Token {
     pub fn token_expired(&self) -> bool {
