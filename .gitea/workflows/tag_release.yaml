@@ -25,7 +25,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Extract Version from Cargo.toml
-        id: version
+        id: setup-version
         run: |
           VERSION=$(grep '^version = "' Cargo.toml | sed -E 's/version = "([^"]+)"/\1/')
           PROJECT_COMMIT_HASH=$(git rev-parse HEAD | cut -c 1-10)
@@ -42,7 +42,7 @@ jobs:
           echo "Tag Release: $PROJECT_TAG_RELEASE"
 
       - name: Print version
-        id: Version
+        id: print-version
         run: |
           echo "Printing version"
           echo "Version: ${{ steps.version.outputs.project_tag_release }}"
