@@ -25,6 +25,18 @@ pub mod access_level {
     pub const PRIVATE: &str = "PRIVATE";
 }
 
+/// Contains constants for the statuses of the song queue process
+pub mod song_queue {
+    /// Queued song still requires data
+    pub const PENDING: &str = "PENDING";
+    /// Ready for the service to parse the queued song
+    pub const READY: &str = "READY";
+    /// Currently processing song in queue
+    pub const PROCESSING: &str = "PROCESSING";
+    /// Song uploaded, Coverart uploaded, metadata applied, and cover art applied
+    pub const DONE: &str = "DONE";
+}
+
 pub mod token {
     pub const TOKEN_TYPE: &str = "JWT";
 }
