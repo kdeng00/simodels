@@ -1,8 +1,9 @@
 use std::default::Default;
 
-use crate::init;
-
 use serde::{Deserialize, Serialize};
+
+use crate::init;
+use crate::io::media::MetadataJson;
 
 #[derive(Clone, Debug, Deserialize, Serialize, utoipa::ToSchema)]
 pub struct User {
@@ -58,22 +59,15 @@ impl Default for User {
     }
 }
 
-impl User {
-    pub fn to_json(&self, output_pretty: bool) -> Result<String, serde_json::Error> {
-        if output_pretty {
-            serde_json::to_string_pretty(&self)
-        } else {
-            serde_json::to_string(&self)
-        }
-    }
-}
+impl MetadataJson for User {}
 
 pub mod salt {
     use std::default::Default;
 
-    use crate::init;
-
     use serde::{Deserialize, Serialize};
+
+    use super::MetadataJson;
+    use super::init;
 
     #[derive(Clone, Debug, Default, Deserialize, Serialize)]
     pub struct Salt {
@@ -83,13 +77,5 @@ pub mod salt {
         pub salt: String,
     }
 
-    impl Salt {
-        pub fn to_json(&self, output_pretty: bool) -> Result<String, serde_json::Error> {
-            if output_pretty {
-                serde_json::to_string_pretty(&self)
-            } else {
-                serde_json::to_string(&self)
-            }
-        }
-    }
+    impl MetadataJson for Salt {}
 }

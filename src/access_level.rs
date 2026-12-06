@@ -2,6 +2,8 @@ use std::default::Default;
 
 use serde::{Deserialize, Serialize};
 
+use crate::io;
+
 const DEFAULT_ACCESS_LEVEL: &str = super::constants::access_level::PUBLIC;
 
 #[derive(Clone, Debug, Deserialize, Serialize, utoipa::ToSchema)]
@@ -37,8 +39,4 @@ pub fn private_level() -> AccessLevel {
     }
 }
 
-impl AccessLevel {
-    pub fn _to_json(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string_pretty(&self)
-    }
-}
+impl io::media::MetadataJson for AccessLevel {}
