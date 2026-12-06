@@ -2,6 +2,8 @@ use std::default::Default;
 
 use serde::{Deserialize, Serialize};
 
+use crate::io::media::MetadataJson;
+
 #[derive(Clone, Debug, Default, Deserialize, Serialize, utoipa::ToSchema)]
 pub struct LoginResult {
     pub id: uuid::Uuid,
@@ -12,11 +14,9 @@ pub struct LoginResult {
     pub expiration: i64,
 }
 
-impl LoginResult {
-    pub fn to_json(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string_pretty(&self)
-    }
+impl MetadataJson for LoginResult { }
 
+impl LoginResult {
     pub fn token_expired(&self) -> bool {
         let current_time = time::OffsetDateTime::now_utc();
         let expired = time::OffsetDateTime::from_unix_timestamp(self.expiration).unwrap();

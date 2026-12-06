@@ -2,6 +2,8 @@ use std::default::Default;
 
 use serde::Deserialize;
 
+use crate::io::media::MetadataJson;
+
 #[derive(Clone, Debug, Default, Deserialize, serde::Serialize)]
 pub struct Token {
     pub scope: String,
@@ -55,11 +57,9 @@ impl AccessToken {
     }
 }
 
-impl Token {
-    pub fn _to_json(&self) -> Result<String, serde_json::Error> {
-        serde_json::to_string_pretty(&self)
-    }
+impl MetadataJson for Token { }
 
+impl Token {
     pub fn token_expired(&self) -> bool {
         let current_time = time::OffsetDateTime::now_utc();
         let expired = time::OffsetDateTime::from_unix_timestamp(self.expiration).unwrap();
