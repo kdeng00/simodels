@@ -14,10 +14,12 @@ pub mod file_extensions {
 }
 
 pub mod song_event {
-    /// Song Event Type - Play
+    /// Song Event Type - PLAY
     pub const SONG_EVENT_TYPE_PLAY: &str = "PLAY";
     /// Song Event Type - PAUSE
     pub const SONG_EVENT_TYPE_PAUSE: &str = "PAUSE";
+    /// Song Event Type - NEXT
+    pub const SONG_EVENT_TYPE_NEXT: &str = "NEXT";
 }
 
 pub mod access_level {

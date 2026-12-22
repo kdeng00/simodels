@@ -1,3 +1,5 @@
+use super::constants::song_event;
+
 #[derive(Debug, Default, serde::Deserialize, serde::Serialize, utoipa::ToSchema)]
 pub struct SongEvent {
     pub id: uuid::Uuid,
@@ -14,8 +16,9 @@ impl SongEvent {
     pub fn is_event_type_valid(&self) -> bool {
         matches!(
             self.event_type.as_str(),
-            super::constants::song_event::SONG_EVENT_TYPE_PLAY
-                | super::constants::song_event::SONG_EVENT_TYPE_PAUSE
+            song_event::SONG_EVENT_TYPE_PLAY
+                | song_event::SONG_EVENT_TYPE_PAUSE
+                | song_event::SONG_EVENT_TYPE_NEXT
         )
     }
 }
